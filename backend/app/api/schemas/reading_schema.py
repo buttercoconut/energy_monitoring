@@ -5,15 +5,12 @@ from datetime import datetime
 class ReadingBase(BaseModel):
     meter_id: int
     timestamp: datetime
-    energy_kwh: float
-
-    class Config:
-        orm_mode = True
+    value: float
 
 class ReadingCreate(ReadingBase):
     pass
 
-class ReadingRead(ReadingBase):
+class Reading(ReadingBase):
     id: int
 
     class Config:
